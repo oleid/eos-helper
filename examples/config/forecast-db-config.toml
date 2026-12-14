@@ -1,0 +1,21 @@
+# Example database config for eos-timestral-forecast.
+# The token comes from /etc/eos-agent/keys.env.
+
+[[connections]]
+name = "influx"
+provider = "influxdb3"
+url = "http://localhost:8181"
+database = "homeassistant"
+token_env = "INFLUXDB3_AUTH_TOKEN"
+
+[series.verbrauch]
+table = "W"
+filters = { entity_id = "solar_brain_inverter_household_consumption" }
+
+[covariates.temperature]
+table = "°C"
+filters = { entity_id = "schlafzimmer_climatecontrol_outdoor_temperature" }
+
+[covariates.heating]
+table = "kWh"
+filters = { entity_id = "wohnzimmer_climatecontrol_heating_daily_electrical_consumption" }

@@ -1,0 +1,14 @@
+[Unit]
+Description=eos-agent: EOS data feed and plan executor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=%i
+EnvironmentFile=/etc/eos-agent/keys.env
+ExecStart=/usr/bin/eos-agent --config /etc/eos-agent/config.toml
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

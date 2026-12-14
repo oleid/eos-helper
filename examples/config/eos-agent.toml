@@ -1,0 +1,67 @@
+# Example configuration for eos-agent with a Sunsynk 3-phase inverter.
+# Copy this file to /etc/eos-agent/config.toml and adapt it.
+# Secrets come from the systemd EnvironmentFile, not this file.
+
+[inverter]
+tty = "/dev/ttyACM0"
+device_definition_path = "assets/Sunsynk-3phase-device_definition.toml"
+nominal_voltage_v = 307.2
+max_register_current_a = 38.0
+rated_charge_power_w = 11674.0
+rated_discharge_power_w = 11674.0
+# Log writes without sending them to the inverter.
+read_only = true
+
+[meter]
+# The defaults use the sensor names in the device definition.
+# grid_import_sensor = "Total Grid Import"
+# grid_export_sensor = "Total Grid Export"
+# load_sensor = "Total Load Energy"
+# pv_sensor = "Total PV Energy"
+# soc_sensor = "Battery 1 SOC"
+# grid_power_sensor = "Grid power"
+# load_power_sensor = "Load power"
+# battery_power_sensor = "Battery 1 power"
+# pv_power_sensors = ["PV1 power", "PV2 power", "PV3 power", "PV4 power"]
+
+[grid]
+import_limit_w = 11000.0
+export_limit_w = 16000.0
+
+[soc]
+min_pct = 15.0
+max_pct = 95.0
+hysteresis_pct = 0.5
+max_age_s = 300
+
+[control]
+polling_interval_s = 60
+plan_poll_interval_s = 60
+poll_fail_alarm_s = 300
+
+[eos]
+base_url = "http://localhost:8503"
+grid_import_key = "eos-grid-import"
+grid_export_key = "eos-grid-export"
+load_key = "eos-load"
+pv_production_key = "eos-pv-production"
+device_id = "battery1"
+
+[mqtt]
+enabled = true
+broker_url = "mqtt://localhost:1883"
+username = "hamqtt"
+password_env = "MQTT_PASSWORD"
+topic_prefix = "eos-agent"
+
+[[mqtt.mappings]]
+regex = "(?i).*(Import|Export|Battery Charge|Battery Discharge|Energy).*"
+device_class = "energy"
+unit = "kWh"
+state_class = "total_increasing"
+
+[[mqtt.mappings]]
+regex = ".*(SOH)$"
+device_class = "battery"
+unit = "%"
+state_class = "measurement"

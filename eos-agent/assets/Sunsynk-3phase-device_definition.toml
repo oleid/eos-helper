@@ -1,0 +1,901 @@
+brand = "Sunsynk"
+model = "3-Phase HV"
+
+[parameters]
+max_block_size = 100
+write_verify_delay_ms = 500
+
+[defaults]
+endian = "Big"
+data_type = "U16"
+scale = 1.0
+
+[presets]
+# Basic telemetry types
+Power = { data_type = "I16", scale = -1.0, unit = "W" }
+Power10 = { data_type = "I16", scale = -10.0, unit = "W" }
+Voltage = { data_type = "U16", scale = 0.1, unit = "V" }
+GenCurrent = { data_type = "I16", scale = -0.01, unit = "A" }
+DeciAmps = { data_type = "I16", scale = 0.1, unit = "A" }
+DekaWatt = { data_type = "U16", scale = 10.0, unit = "W" }
+Frequency = { data_type = "U16", scale = 0.01, unit = "Hz" }
+Temp = { data_type = "U16", scale = 0.1, unit = "°C" }
+Energy = { data_type = "U32", scale = 0.1, unit = "kWh" }
+
+# Specialized Program Presets
+ProgCharge = { data_type = "U16", bitmask = 3, mapping = { 0 = "No Charge", 1 = "Grid Charge", 2 = "Gen Charge" } }
+ProgMode = { data_type = "U16", bitmask = 24, mapping = { 0 = "None", 8 = "Charge", 16 = "Sell" } }
+
+[[sensors]]
+name = "Inverter L1 power"
+address = 633
+data_type = "Power"
+
+[[sensors]]
+name = "Inverter L2 power"
+address = 634
+data_type = "Power"
+
+[[sensors]]
+name = "Inverter L3 power"
+address = 635
+data_type = "Power"
+
+[[sensors]]
+name = "Inverter power"
+address = 636
+data_type = "Power"
+
+[[sensors]]
+name = "Inverter L1 voltage"
+address = 627
+data_type = "Voltage"
+
+[[sensors]]
+name = "Inverter L2 voltage"
+address = 628
+data_type = "Voltage"
+
+[[sensors]]
+name = "Inverter L3 voltage"
+address = 629
+data_type = "Voltage"
+
+[[sensors]]
+name = "Inverter frequency"
+address = 638
+data_type = "Frequency"
+
+[[sensors]]
+name = "Grid frequency"
+address = 609
+data_type = "Frequency"
+
+[[sensors]]
+name = "Grid power"
+address = 625
+data_type = "Power"
+scale = -1.0
+
+[[sensors]]
+name = "Grid L1 voltage"
+address = 598
+data_type = "Voltage"
+
+[[sensors]]
+name = "Grid L2 voltage"
+address = 599
+data_type = "Voltage"
+
+[[sensors]]
+name = "Grid L3 voltage"
+address = 600
+data_type = "Voltage"
+
+[[sensors]]
+name = "Load power"
+address = 653
+data_type = "I16"
+scale = 1.0
+unit = "W"
+
+[[sensors]]
+name = "Load L1 voltage"
+address = 644
+data_type = "Voltage"
+
+[[sensors]]
+name = "Load L2 voltage"
+address = 645
+data_type = "Voltage"
+
+[[sensors]]
+name = "Load L3 voltage"
+address = 646
+data_type = "Voltage"
+
+[[sensors]]
+name = "PV1 power"
+address = 672
+data_type = "I16"
+scale = 1.0
+unit = "W"
+
+[[sensors]]
+name = "PV2 power"
+address = 673
+data_type = "I16"
+scale = 1.0
+unit = "W"
+
+[[sensors]]
+name = "PV3 power"
+address = 674
+data_type = "I16"
+scale = 1.0
+unit = "W"
+
+[[sensors]]
+name = "PV4 power"
+address = 675
+data_type = "I16"
+scale = 1.0
+unit = "W"
+
+[[sensors]]
+name = "PV1 voltage"
+address = 676
+data_type = "Voltage"
+
+[[sensors]]
+name = "PV1 current"
+address = 677
+data_type = "DeciAmps"
+
+[[sensors]]
+name = "PV2 voltage"
+address = 678
+data_type = "Voltage"
+
+[[sensors]]
+name = "PV2 current"
+address = 679
+data_type = "DeciAmps"
+
+[[sensors]]
+name = "Battery 1 voltage"
+address = 587
+data_type = "Voltage"
+
+[[sensors]]
+name = "Battery 1 SOC"
+address = 588
+unit = "%"
+
+[[sensors]]
+name = "Battery 1 power"
+address = 590
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Battery 1 current"
+address = 591
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "Battery 1 temperature"
+address = 586
+data_type = "Temp"
+
+[[sensors]]
+name = "Battery 2 voltage"
+address = 593
+data_type = "Voltage"
+
+[[sensors]]
+name = "Battery 2 SOC"
+address = 589
+unit = "%"
+
+[[sensors]]
+name = "Battery 2 power"
+address = 595
+data_type = "I16"
+scale = -10.0
+unit = "W"
+
+[[sensors]]
+name = "Battery 2 current"
+address = 594
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "Battery 2 temperature"
+address = 596
+data_type = "Temp"
+
+[[sensors]]
+name = "Inverter L1 current"
+address = 630
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "Inverter L2 current"
+address = 631
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "Inverter L3 current"
+address = 632
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "Grid L1 power"
+address = 622
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Grid L2 power"
+address = 623
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Grid L3 power"
+address = 624
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Grid L1 current"
+address = 610
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "Grid L2 current"
+address = 611
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "Grid L3 current"
+address = 612
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "Grid CT L1 power"
+address = 616
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Grid CT L2 power"
+address = 617
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Grid CT L3 power"
+address = 618
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Grid CT power"
+address = 619
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Grid CT L1 current"
+address = 613
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "Grid CT L2 current"
+address = 614
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "Grid CT L3 current"
+address = 615
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "Load L1 power"
+address = 650
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Load L2 power"
+address = 651
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Load L3 power"
+address = 652
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Load frequency"
+address = 655
+scale = 0.01
+unit = "Hz"
+
+[[sensors]]
+name = "Gen L1 voltage"
+address = 661
+data_type = "Voltage"
+
+[[sensors]]
+name = "Gen L2 voltage"
+address = 662
+data_type = "Voltage"
+
+[[sensors]]
+name = "Gen L3 voltage"
+address = 663
+data_type = "Voltage"
+
+[[sensors]]
+name = "Gen L1 power"
+address = 664
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Gen L2 power"
+address = 665
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Gen L3 power"
+address = 666
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Gen power"
+address = 667
+data_type = "I16"
+scale = -1.0
+unit = "W"
+
+[[sensors]]
+name = "Gen L1 current"
+address = 671
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "Gen L2 current"
+address = 672
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "Gen L3 current"
+address = 673
+data_type = "GenCurrent"
+
+[[sensors]]
+name = "UPS Load L1 power"
+address = 640
+data_type = "I16"
+scale = 1.0
+unit = "W"
+
+[[sensors]]
+name = "UPS Load L2 power"
+address = 641
+data_type = "I16"
+scale = 1.0
+unit = "W"
+
+[[sensors]]
+name = "UPS Load L3 power"
+address = 642
+data_type = "I16"
+scale = 1.0
+unit = "W"
+
+[[sensors]]
+name = "UPS Load total power"
+address = 643
+data_type = "I16"
+scale = 1.0
+unit = "W"
+
+[[sensors]]
+name = "PV3 voltage"
+address = 680
+data_type = "Voltage"
+
+[[sensors]]
+name = "PV3 current"
+address = 681
+data_type = "DeciAmps"
+
+[[sensors]]
+name = "PV4 voltage"
+address = 682
+data_type = "Voltage"
+
+[[sensors]]
+name = "PV4 current"
+address = 683
+data_type = "DeciAmps"
+
+[[sensors]]
+name = "Day Gen Energy"
+address = 536
+scale = 0.1
+unit = "kWh"
+
+[[sensors]]
+name = "Day Active Energy"
+address = 502
+scale = 0.1
+unit = "kWh"
+
+[[sensors]]
+name = "Day Battery Charge"
+address = 514
+scale = 0.1
+unit = "kWh"
+
+[[sensors]]
+name = "Day Battery discharge"
+address = 515
+scale = 0.1
+unit = "kWh"
+
+[[sensors]]
+name = "Day Grid Export"
+address = 521
+scale = 0.1
+unit = "kWh"
+
+[[sensors]]
+name = "Day Grid Import"
+address = 520
+scale = 0.1
+unit = "kWh"
+
+[[sensors]]
+name = "Day Load Energy"
+address = 526
+scale = 0.1
+unit = "kWh"
+
+[[sensors]]
+name = "Day PV Energy"
+address = 529
+scale = 0.1
+unit = "kWh"
+
+[[sensors]]
+name = "Total PV Energy"
+address = 534
+data_type = "U32"
+scale = 0.1
+unit = "kWh"
+endian = "Little"
+
+[[sensors]]
+name = "Total Active Energy"
+address = 506
+data_type = "U32"
+scale = 0.1
+unit = "kWh"
+endian = "Little"
+
+[[sensors]]
+name = "Total Battery Charge"
+address = 516
+data_type = "U32"
+scale = 0.1
+unit = "kWh"
+endian = "Little"
+
+[[sensors]]
+name = "Total Battery Discharge"
+address = 518
+data_type = "U32"
+scale = 0.1
+unit = "kWh"
+endian = "Little"
+
+[[sensors]]
+name = "Total Grid Export"
+address = 524
+data_type = "U32"
+scale = 0.1
+unit = "kWh"
+endian = "Little"
+
+[[sensors]]
+name = "Total Grid Import"
+address = 522
+data_type = "U32"
+scale = 0.1
+unit = "kWh"
+endian = "Little"
+
+[[sensors]]
+name = "Total Load Energy"
+address = 527
+data_type = "U32"
+scale = 0.1
+unit = "kWh"
+endian = "Little"
+
+[[sensors]]
+name = "Battery 1 BMS SOC"
+address = 214
+unit = "%"
+
+[[sensors]]
+name = "Battery 1 BMS voltage"
+address = 215
+data_type = "Voltage"
+
+[[sensors]]
+name = "Battery 1 BMS current"
+address = 216
+data_type = "DeciAmps"
+
+[[sensors]]
+name = "Battery 1 BMS temperature"
+address = 217
+data_type = "Temp"
+offset = -1000
+
+[[sensors]]
+name = "DC transformer temperature"
+address = 540
+data_type = "Temp"
+
+[[sensors]]
+name = "Radiator temperature"
+address = 541
+data_type = "Temp"
+
+[[sensors]]
+name = "Overall state"
+address = 500
+[sensors.mapping]
+0 = "Wait"
+1 = "Normal"
+2 = "Fault"
+3 = "Flash"
+4 = "Check"
+
+[[sensors]]
+name = "Grid Connected"
+address = 552
+bitmask = 4
+unit = ""
+
+[[sensors]]
+name = "INV Relay Status"
+address = 552
+bitmask = 1
+unit = ""
+
+[[sensors]]
+name = "Grid Relay Status"
+address = 552
+bitmask = 4
+unit = ""
+
+[[sensors]]
+name = "Generator Relay Status"
+address = 552
+bitmask = 8
+unit = ""
+
+[[sensors]]
+name = "Lithium HV BMS Protocol"
+address = 223
+mapping = { 0 = "PYLON SOLAX (CAN)", 1 = "Tianbanda RS485 Modbus Protocol (BYD CAN)", 2 = "KOK Protocol", 3 = "Keith", 4 = "Topai Protocol", 5 = "Pai Energy 485 Protocol", 6 = "Jelis 485 Protocol", 7 = "Xinwangda 485 Protocol", 8 = "Xinruineng 485 Protocol", 9 = "Tianbanda 485 Protocol", 10 = "Shenggao Electrical CAN Protocol" }
+
+[[sensors]]
+name = "Battery 1 BMS SOH"
+address = 224
+unit = "%"
+
+[[sensors]]
+name = "Battery 2 BMS charging voltage"
+address = 241
+data_type = "Voltage"
+
+[[sensors]]
+name = "Battery 2 BMS discharging voltage"
+address = 242
+data_type = "Voltage"
+
+[[sensors]]
+name = "Battery 2 BMS charging current limit"
+address = 243
+unit = "A"
+
+[[sensors]]
+name = "Battery 2 BMS discharging current limit"
+address = 244
+unit = "A"
+
+[[sensors]]
+name = "Battery 2 BMS SOC"
+address = 245
+unit = "%"
+
+[[sensors]]
+name = "Battery 2 BMS voltage"
+address = 246
+data_type = "Voltage"
+
+[[sensors]]
+name = "Battery 2 BMS current"
+address = 247
+data_type = "DeciAmps"
+
+[[sensors]]
+name = "Battery 2 BMS temperature"
+address = 248
+data_type = "Temp"
+
+[[sensors]]
+name = "Battery 2 BMS SOH"
+address = 255
+unit = "%"
+
+[[sensors]]
+name = "Battery 1 Manufacturer"
+address = 229
+mapping = { 0 = "No HV battery", 1 = "PYLON_HV", 2 = "DynessHV_HV", 5 = "Deye_HV", 6 = "Soluna_HV", 7 = "UPOWER_HV", 8 = "Genix_HV", 9 = "BYD_HV", 10 = "LITHIUM_HV" }
+
+[[settings]]
+name = "Export Limit power"
+address = 143
+data_type = "DekaWatt"
+
+[[settings]]
+name = "Max Solar Power"
+address = 340
+data_type = "DekaWatt"
+
+[[settings]]
+name = "Grid Peak Shaving power"
+address = 191
+data_type = "DekaWatt"
+
+[[settings]]
+name = "Battery Max Charge current"
+address = 108
+unit = "A"
+
+[[settings]]
+name = "Battery Max Discharge current"
+address = 109
+unit = "A"
+
+[[settings]]
+name = "Battery Capacity"
+address = 102
+unit = "Ah"
+
+[[settings]]
+name = "Battery Low Capacity"
+address = 117
+unit = "%"
+
+[[settings]]
+name = "Battery Shutdown Capacity"
+address = 115
+unit = "%"
+
+[[settings]]
+name = "Battery Restart Capacity"
+address = 116
+unit = "%"
+
+[[settings]]
+name = "Inverter enabled"
+address = 80
+mapping = { 0 = "Off", 1 = "On" }
+
+[[settings]]
+name = "Off Grid mode"
+address = 179
+bitmask = 1
+mapping = { 0 = "Disabled", 1 = "Enabled" }
+
+[[settings]]
+name = "Grid Charge Battery current"
+address = 128
+unit = "A"
+
+[[settings]]
+name = "Grid Charge Start Battery Voltage"
+address = 126
+scale = 0.01
+unit = "V"
+
+[[settings]]
+name = "Grid Charge Start Battery SOC"
+address = 127
+unit = "%"
+
+[[settings]]
+name = "Grid Charge enabled"
+address = 130
+mapping = { 0 = "Disabled", 1 = "Enabled" }
+
+[[settings]]
+name = "Generator Port Usage"
+address = 133
+mapping = { 0 = "Generator", 1 = "Smartload", 2 = "Micro Inverter" }
+
+[[settings]]
+name = "Generator Charge Battery current"
+address = 125
+unit = "A"
+
+[[settings]]
+name = "Generator Charge Start Battery Voltage"
+address = 123
+scale = 0.01
+unit = "V"
+
+[[settings]]
+name = "Generator Charge Start Battery SOC"
+address = 124
+unit = "%"
+
+[[settings]]
+name = "Generator Charge enabled"
+address = 129
+mapping = { 0 = "Disabled", 1 = "Enabled" }
+
+[[settings]]
+name = "Prog1 Time"
+address = 148
+data_type = "U16"
+
+[[settings]]
+name = "Prog2 Time"
+address = 149
+data_type = "U16"
+
+[[settings]]
+name = "Prog3 Time"
+address = 150
+data_type = "U16"
+
+[[settings]]
+name = "Prog4 Time"
+address = 151
+data_type = "U16"
+
+[[settings]]
+name = "Prog5 Time"
+address = 152
+data_type = "U16"
+
+[[settings]]
+name = "Prog6 Time"
+address = 153
+data_type = "U16"
+
+[[settings]]
+name = "Prog1 power"
+address = 154
+data_type = "DekaWatt"
+
+[[settings]]
+name = "Prog2 power"
+address = 155
+data_type = "DekaWatt"
+
+[[settings]]
+name = "Prog3 power"
+address = 156
+data_type = "DekaWatt"
+
+[[settings]]
+name = "Prog4 power"
+address = 157
+data_type = "DekaWatt"
+
+[[settings]]
+name = "Prog5 power"
+address = 158
+data_type = "DekaWatt"
+
+[[settings]]
+name = "Prog6 power"
+address = 159
+data_type = "DekaWatt"
+
+[[settings]]
+name = "Prog1 Capacity"
+address = 166
+unit = "%"
+
+[[settings]]
+name = "Prog2 Capacity"
+address = 167
+unit = "%"
+
+[[settings]]
+name = "Prog3 Capacity"
+address = 168
+unit = "%"
+
+[[settings]]
+name = "Prog4 Capacity"
+address = 169
+unit = "%"
+
+[[settings]]
+name = "Prog5 Capacity"
+address = 170
+unit = "%"
+
+[[settings]]
+name = "Prog6 Capacity"
+address = 171
+unit = "%"
+
+[[settings]]
+name = "Prog1 charge"
+address = 172
+data_type = "ProgCharge"
+
+[[settings]]
+name = "Prog2 charge"
+address = 173
+data_type = "ProgCharge"
+
+[[settings]]
+name = "Prog3 charge"
+address = 174
+data_type = "ProgCharge"
+
+[[settings]]
+name = "Prog4 charge"
+address = 175
+data_type = "ProgCharge"
+
+[[settings]]
+name = "Prog5 charge"
+address = 176
+data_type = "ProgCharge"
+
+[[settings]]
+name = "Prog6 charge"
+address = 177
+data_type = "ProgCharge"
+
+[[settings]]
+name = "System Time"
+address = [-1, 62, 63, 64]
+data_type = "U64"

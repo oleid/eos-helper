@@ -1,0 +1,255 @@
+{
+  "algorithm": "OHMRAKEL42",
+  "id": "ohmrakel42@2026-12-12T13:04:43.020641Z",
+  "generated_at": "2026-12-12T13:04:43.020801Z",
+  "start_datetime": "2026-12-12T14:00:00+01:00",
+  "observation_datetime": "2026-12-12T14:04:37.936996+01:00",
+  "interval_seconds": 3600,
+  "first_slot_fraction": 0.9227952788888889,
+  "battery_ids": [
+    "battery1"
+  ],
+  "vehicle_ids": [],
+  "appliance_ids": [],
+  "thermal_ids": [],
+  "energy_management_plan_id": "plan-ohmrakel42@2026-12-12T13:04:43.017542Z",
+  "optimization_solution_id": "optimization-ohmrakel42@2026-12-12T13:04:42.953201Z",
+  "storage_limits": {
+    "battery1": {
+      "capacity_wh": 11040.0,
+      "initial_soc_percentage": 0.0,
+      "min_soc_percentage": 15.0,
+      "max_charge_power_w": 11673.6,
+      "max_discharge_power_w": 11673.6,
+      "max_grid_charge_power_dc_w": 19200.0,
+      "discharging_efficiency": 0.94
+    }
+  },
+  "controls": {
+    "battery1_grid_charge": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "battery1_discharge_limit": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "battery1_pv_charge": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "battery1_export": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "objective": {
+    "balance_eur": 3.462973866321138,
+    "terminal_value_eur": -1.9074177111707158,
+    "vehicle_target_penalty_eur": 0.0,
+    "vehicle_value_eur": 0.0,
+    "full_charge_penalty_eur": 0.0,
+    "ac_break_even_penalty_eur": 0.0,
+    "import_limit_penalty_eur": 0.0,
+    "comfort_penalty_eur": 0.0,
+    "protection_penalty_eur": 0.0,
+    "heat_terminal_eur": 0.0,
+    "total_eur": 5.370391577491853
+  },
+  "start_objective_eur": 5.370391577491853,
+  "statistics": {
+    "passes": 5,
+    "starts": 5,
+    "winner": "warm",
+    "stop": "converged",
+    "accepted": {},
+    "rejected": {
+      "battery": 5
+    },
+    "unchanged": {},
+    "pruned": {
+      "battery": 1
+    },
+    "excess_eur": {
+      "battery": 0.0
+    },
+    "excess_max_eur": {
+      "battery": 0.0
+    },
+    "full_simulations": 9,
+    "partial_simulations": 2,
+    "clipped_slots": 0,
+    "seconds": 0.913
+  },
+  "terminal_value": {
+    "control_horizon_hours": 24.0,
+    "requested_tail_hours": 48.0,
+    "effective_tail_hours": 24.0,
+    "tail_end_hour": 48.0,
+    "continuation_mode": "AUTO",
+    "mode": "TAIL",
+    "battery_energy_wh": 3571.7051957676945,
+    "credited_euro": -1.9074177111707158,
+    "tail_operating_euro": -1.9848920550402787,
+    "continuation_value_euro": 0.07747434386956281,
+    "curve": {
+      "energy_wh": [
+        0.0,
+        73.88851199999995,
+        147.7770239999999,
+        221.66553600000003
+      ],
+      "value_euro": [
+        -3.4070779310274384,
+        -3.376054188563438,
+        -3.3450304460994382,
+        -3.3140067036354384
+      ],
+      "operating_value_euro": [
+        -3.484552274885576,
+        -3.4535285324215756,
+        -3.422504789957576,
+        -3.391481047493576
+      ],
+      "continuation_value_euro": [
+        0.07747434385813758,
+        0.07747434385813758,
+        0.07747434385813758,
+        0.07747434385813758
+      ],
+      "marginal_euro_per_kwh": [
+        0.41987234042553634,
+        0.4198723404255303,
+        0.41987234042552923,
+        0.4198723404255364
+      ],
+      "residual_energy_wh": 0.0,
+      "window_slots": 24
+    },
+    "continuation_curve": null,
+    "tail_diagnostics": {
+      "slots": 24,
+      "slot_hours": 1.0,
+      "soc_grid_points": 101,
+      "min_import_price_euro_per_kwh": 0.4094,
+      "max_import_price_euro_per_kwh": 0.4094,
+      "min_feed_in_tariff_euro_per_kwh": 0.07,
+      "max_feed_in_tariff_euro_per_kwh": 0.07,
+      "negative_import_price_slots": 0,
+      "positive_battery_export_slots": 0
+    },
+    "tail_plan": [
+      {
+        "slot": 0,
+        "hour_from_start": 24.0,
+        "action": "SELF_CONSUMPTION",
+        "alternative_action": "PV_CHARGE_ONLY",
+        "decision_margin_euro": 4.427036515153304e-11,
+        "soc_start_percentage": 53.671291101574155,
+        "soc_end_percentage": 57.32718818809421,
+        "pv_wh": 1047.9250000000002,
+        "load_wh": 614.041168322757,
+        "grid_import_wh": 0.0,
+        "grid_export_wh": 0.0,
+        "battery_charge_wh": 522.458989000321,
+        "battery_discharge_wh": 118.84795064850745,
+        "import_price_euro_per_kwh": 0.4094,
+        "feed_in_tariff_euro_per_kwh": 0.07,
+        "slot_value_euro": 0.0,
+        "remaining_value_euro": -1.907417711170424,
+        "ac_charge_factor": 0.0,
+        "dc_charge_allowed": 1,
+        "discharge_allowed": 1,
+        "battery_grid_export_factor": 0.0
+      },
+      {
+        "slot": 1,
+        "hour_from_start": 25.0,
+        "action": "SELF_CONSUMPTION",
+        "alternative_action": "PV_CHARGE_ONLY",
+        "decision_margin_euro": 2.6107584982781873e-09,
+        "soc_start_percentage": 57.32718818809421,
+        "soc_end_percentage": 56.62144446198422,
+        "pv_wh": 662.275,
+        "load_wh": 697.3317300456333,
+        "grid_import_wh": 0.0,
+        "grid_export_wh": 0.0,
+        "battery_charge_wh": 189.65270553467934,
+        "battery_discharge_wh": 267.566812897223,
+        "import_price_euro_per_kwh": 0.4094,
+        "feed_in_tariff_euro_per_kwh": 0.07,
+        "slot_value_euro": 0.0,
+        "remaining_value_euro": -1.9074177111704236,
+        "ac_charge_factor": 0.0,
+        "dc_charge_allowed": 1,
+        "discharge_allowed": 1,
+        "battery_grid_export_factor": 0.0
+      },
+      {
+        "slot": 2,
+        "hour_from_start": 26.0,
+        "action": "PV_CHARGE_ONLY",
+        "alternative_action": "SELF_CONSUMPTION",
+        "decision_margin_euro": 2.2721945130310672e-05,
+        "soc_start_percentage": 56.62144446198422,
+        "soc_end_percentage": 56.63053375339226,
+        "pv_wh": 92.475,
+        "load_wh": 798.5499296126683,
+        "grid_import_wh": 707.1041170705631,
+        "grid_export_wh": 0.0,
+        "battery_charge_wh": 1.003457771447492,
+        "battery_discharge_wh": 0.0,
+        "import_price_euro_per_kwh": 0.4094,
+        "feed_in_tariff_euro_per_kwh": 0.07,
+        "slot_value_euro": -0.28948842552868853,
+        "remaining_value_euro": -1.617929285641735,
+        "ac_charge_factor": 0.0,
+        "dc_charge_allowed": 1,
+        "discharge_allowed": 0,
+        "battery_grid_export_factor": 0.0
+      },
+      {
+        "slot": 3,
+        "hour_from_start": 27.0,
+        "action": "PV_CHARGE_ONLY",
+        "alternative_action": "SELF_CONSUMPTION",
+        "decision_margin_euro": 5.421830151597362e-05,
+        "soc_start_percentage": 56.63053375339226,
+        "soc_end_percentage": 56.63053375339226,
+        "pv_wh": 0.0,
+        "load_wh": 843.5671958087445,
+        "grid_import_wh": 843.5671958087445,
+        "grid_export_wh": 0.0,
+        "battery_charge_wh": 0.0,
+        "battery_discharge_wh": 0.0,
+        "import_price_euro_per_kwh": 0.4094,
+        "feed_in_tariff_euro_per_kwh": 0.07,
+        "slot_value_euro": -0.3453564099641,
+        "remaining_value_euro": -1.272572875677635,
+        "ac_charge_factor": 0.0,
+        "dc_charge_allowed": 1,
+        "discharge_allowed": 0,
+        "battery_grid_export_factor": 0.0
+      }
+    ],
+    "reason": "Tail shortened: requested 48 h, effective 24 h (limited by prediction.hours); the continuation value starts at the tail end."
+  },
+  "warm_started": true,
+  "warnings": [
+    {
+      "code": "battery_soc_missing",
+      "message": "No usable fresh state of charge for battery1; it is planned as 0 % (not a measurement): No SoC record.",
+      "devices": [
+        "battery1"
+      ]
+    }
+  ]
+}

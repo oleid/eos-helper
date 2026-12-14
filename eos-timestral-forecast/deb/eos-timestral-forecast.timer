@@ -1,0 +1,14 @@
+[Unit]
+# The cadence source: the timer starts the hourly forecast run.
+Description=Run eos-timestral-forecast every hour
+
+[Timer]
+Unit=eos-timestral-forecast.service
+# Two minutes after boot (the host may still settle), then at the
+# full hour. Persistent=true catches a missed run after downtime.
+OnBootSec=2min
+OnCalendar=*-*-* *:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

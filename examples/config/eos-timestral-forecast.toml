@@ -1,0 +1,19 @@
+# Example configuration for eos-timestral-forecast.
+# Copy this file to /etc/eos-agent/eos-timestral-forecast.toml.
+# The timer runs the program once each hour.
+# Secrets come from /etc/eos-agent/keys.env, not this file.
+
+[eos]
+base_url = "http://localhost:8503"
+
+[forecast]
+variant = "m5"
+history_days = 16
+horizon_hours = 72
+quantile = 0.5
+timezone = "local"
+retry_interval_secs = 60
+database_config = "forecast-db-config.toml"
+connection = "influx"
+target = "verbrauch"
+covariates = ["temperature", "heating", "time:weekday", "time:weekend"]

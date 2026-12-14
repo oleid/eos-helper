@@ -1,0 +1,23 @@
+[Unit]
+Description=eos-timestral-forecast: hourly Timestral load forecast for EOS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# One program run is one forecast pass; the timer starts the run.
+Type=oneshot
+User=akkudoktor-eos
+EnvironmentFile=/etc/eos-agent/keys.env
+ExecStart=/usr/bin/eos-timestral-forecast --config /etc/eos-agent/eos-timestral-forecast.toml
+# A hung run must end; the next timer run starts anyway.
+# TimeoutStartSec bounds the run: for Type=oneshot the whole run is
+# part of the start transaction, and RuntimeMaxSec is ignored by
+# systemd for Type=oneshot. Without this line the systemd default
+# of 90 s would end a slow run.
+TimeoutStartSec=900
+
+# No [Install] section on purpose: the timer unit is enabled instead
+# (WantedBy=timers.target on the timer); enabling the timer enables
+# the timer, and systemd then runs this service on the timer
+# schedule. Enabling this service directly would add one run at
+# boot, on top of the timer's OnBootSec run.

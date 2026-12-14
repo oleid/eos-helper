@@ -1,0 +1,59 @@
+[package]
+name = "eos-agent"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+device-lib = { path = "../device-lib" }
+chrono.workspace = true
+clap.workspace = true
+env_logger.workspace = true
+log.workspace = true
+regex.workspace = true
+reqwest.workspace = true
+rumqttc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+toml.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+
+[lints]
+workspace = true
+
+# The .deb package carries the binary and systemd unit only. Host
+# configuration stays outside the package; examples are in
+# ../../examples/config/. Build for the host architecture on the Mac:
+#   cargo zigbuild --release --target x86_64-unknown-linux-gnu
+#   cargo deb --no-build --target x86_64-unknown-linux-gnu
+[package.metadata.deb]
+maintainer = "Ole <oleid@mescharet.de>"
+section = "utility"
+priority = "optional"
+# The binary is dynamically linked against glibc only (rustls, no
+# openssl); libc6 is the only runtime dependency.
+depends = "libc6"
+extended-description = """\
+eos-agent polls the inverter over Modbus, pushes meter counters and \
+SoC into Akkudoktor EOS, fetches the EOS plan, and applies the plan \
+to the inverter as charge and discharge limits."""
+assets = [
+    # cargo-deb maps this prefix to the real target directory,
+    # including the directory of a --target cross-build.
+    [
+        "target/release/eos-agent",
+        "usr/bin/eos-agent",
+        "755",
+    ],
+    [
+        "deb/eos-agent@.service",
+        "lib/systemd/system/eos-agent@.service",
+        "644",
+    ],
+]
